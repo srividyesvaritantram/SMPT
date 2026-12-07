@@ -11,6 +11,7 @@ lerna-debug.log*
 node_modules
 # dist — NOT ignored, we commit built files for Hostinger Git deploy
 dist-ssr
+dist/index.html
 *.local
 
 # Private API runtime data (address proofs, registrations)
