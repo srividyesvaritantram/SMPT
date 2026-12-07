@@ -687,6 +687,7 @@
   margin-bottom: 26px;
 }
 
+.admin-grid-stats--3 { grid-template-columns: repeat(3, 1fr); }
 .admin-grid-stats--4 { grid-template-columns: repeat(4, 1fr); }
 
 .admin-stat {

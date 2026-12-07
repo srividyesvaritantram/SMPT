@@ -1,6 +1,7 @@
 import Navbar from '../../components/navbar/Navbar.jsx';
 import EventPopup from '../../components/EventPopup.jsx';
 import HeroSection from './HeroSection.jsx';
+import KshipraWorkshopNotification from './KshipraWorkshopNotification.jsx';
 import AboutSection from './AboutSection.jsx';
 import GuruParamparaSection from './GuruParamparaSection.jsx';
 import { CoursesCarousel, WorkshopsCarousel } from './ShowcaseCarousel.jsx';
@@ -29,6 +30,7 @@ export default function HomePage() {
       <Navbar />
       <div className="hero-anchor">
         <HeroSection />
+        <KshipraWorkshopNotification />
         <DivineEventsNotificationCard />
       </div>
       <AboutSection />

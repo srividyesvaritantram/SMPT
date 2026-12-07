@@ -5,6 +5,8 @@ import Navbar from '../components/navbar/Navbar.jsx';
 import GoldenButton from '../components/common/GoldenButton.jsx';
 import GlassCard from '../components/common/GlassCard.jsx';
 import ScrollReveal from '../components/common/ScrollReveal.jsx';
+import WorkshopCard from '../components/common/WorkshopCard.jsx';
+import { KSHIPRA_COURSE, COURSE_HIGHLIGHTS } from './Workshops/kshipraGanapatiCourseData.js';
 import { blogPosts, workshops, offerings, events } from '../utils/mockData.js';
 import { FiCalendar, FiClock, FiUsers, FiMapPin } from 'react-icons/fi';
 import RegisterModal from '../components/RegisterModal.jsx';
@@ -32,12 +34,13 @@ import ShravanaMangalaGauriAbout from './ShravanaMangalaGauriAbout.jsx';
 import MangalaGauriGuidance from '../components/events/MangalaGauriGuidance.jsx';
 import Shravana2026Events from '../components/events/Shravana2026Events.jsx';
 import logoImg from '../assets/logo.opt.webp';
+// Reuse the exact Courses card design system for the workshop catalogue.
+import './Courses/CoursesPage.css';
 import './FeaturePages.css';
 
 const WA_URL = 'https://wa.me/919390886029?text=Namaste%20%F0%9F%99%8F%20I%20would%20like%20to%20book%20a%20Workshop%20seat.';
 const WA_NARAYANI = 'https://wa.me/919390886029?text=Namaste%20%F0%9F%99%8F%0AI%20would%20like%20to%20register%20for%20the%20N%C4%81r%C4%81ya%E1%B9%87%C4%AB%20Vidy%C4%81%20Workshop.';
 const WA_DHANVANTARI = 'https://wa.me/919390886029?text=Namaste%20%F0%9F%99%8F%0AI%20would%20like%20to%20register%20for%20the%20Dhanvantari%20Vidy%C4%81%20Workshop.';
-const WA_KSHIPRA = 'https://wa.me/919390886029?text=Namaste%20%F0%9F%99%8F%0AI%20am%20interested%20in%20registering%20for%20the%20Kshipra%20Ganapati%20workshop%20at%20Sri%20Mahavidyesvari.%20Please%20share%20the%20workshop%20details%20and%20registration%20process.';
 
 function WpLotusDivider({ id = 'wp-lotus', variant = 'cream' }) {
   return (
@@ -86,60 +89,99 @@ function WpLotusDivider({ id = 'wp-lotus', variant = 'cream' }) {
   );
 }
 
+const STANDARD_META = [
+  { label: 'Format:', value: 'Guided Workshop', icon: 'tag' },
+  { label: 'Learning:', value: 'Guru Parampara', icon: 'tag' },
+];
+
 const OTHER_WORKSHOPS = [
   {
     id: 'ashta-lakshmi-vidya',
     title: 'Aṣṭa Lakṣmī Vidyā',
+    subtitle: 'Eight Streams of Abundance',
     desc: 'Aṣṭa Lakṣmī Vidyā approaches Goddess Lakshmi not as a single blessing, but as eight living streams of abundance that nourish every dimension of life. Discover the spiritual significance of Adi Lakshmi, Dhanya Lakshmi, Dhairya Lakshmi, Gaja Lakshmi, Santana Lakshmi, Vijaya Lakshmi, Vidya Lakshmi, and Dhana Lakshmi.',
+    highlights: ['Eight forms of Lakṣmī', 'Mantra traditions', 'Symbolism of abundance', 'Devotional practice'],
+    meta: STANDARD_META,
     img: ashtaLakshmiImg,
     path: '/workshops/ashta-lakshmi-vidya',
   },
   {
     id: 'dasa-maha-vidyas',
     title: 'Daśa Mahāvidyās',
+    subtitle: 'The Ten Wisdom Goddesses',
     desc: 'Step into the profound world of the Daśa Mahāvidyās, the Ten Wisdom Goddesses who govern every aspect of cosmic reality. This workshop explores their symbolism, mantra traditions, spiritual practices, and the deeper framework behind these powerful divine manifestations.',
+    highlights: ['Ten Mahāvidyās', 'Mantra traditions', 'Sacred symbolism', 'Spiritual practice'],
+    meta: STANDARD_META,
     img: dasaMahavidyasImg,
     path: '/workshops/dasa-maha-vidyas',
   },
   {
     id: 'kshipra-ganapati',
-    title: 'Kṣipra Gaṇapati',
-    desc: 'In a world demanding speed, Kṣipra Gaṇapati is revered as the swift remover of obstacles and the bestower of divine grace. Learn the sacred worship, mantra, and spiritual practices that help cultivate wisdom, success, protection, and auspicious beginnings.',
+    title: KSHIPRA_COURSE.displayTitle,
+    subtitle: KSHIPRA_COURSE.subtitle,
+    desc: KSHIPRA_COURSE.description,
+    highlights: COURSE_HIGHLIGHTS,
+    meta: [
+      { label: 'Duration:', value: KSHIPRA_COURSE.duration, icon: 'clock' },
+      { label: 'Fee:', value: KSHIPRA_COURSE.feeDisplay, icon: 'tag' },
+      { label: 'Starts:', value: KSHIPRA_COURSE.startDate, icon: 'calendar' },
+    ],
+    badge: 'Registrations Open',
     img: kshipraGanapatiImg,
-    path: '/workshops/kshipra-ganapati',
+    path: KSHIPRA_COURSE.detailsPath,
+    detailsPath: KSHIPRA_COURSE.detailsPath,
+    registerPath: KSHIPRA_COURSE.registrationPath,
+    primaryLabel: 'Register Now',
+    secondaryLabel: 'Course Details',
+    secondaryPath: KSHIPRA_COURSE.detailsPath,
   },
   {
     id: 'ganapatyam',
     title: 'Gāṇapatyam',
+    subtitle: 'The Complete Path of Ganapati Worship',
     desc: 'Gāṇapatyam is the complete path of Ganapati worship — the five scriptural classifications, the eight and four Yuga avatars, the thirty-two forms, the six Sampradayas, the sixty-four Tantric Ganapati and the Tantric sciences of yantra, beeja, kundalini and protection.',
+    highlights: ['Five classifications', 'Thirty-two forms', 'Tantric sciences', 'Guru Parampara'],
+    meta: STANDARD_META,
     img: ganapathyamWorkshopImg,
     path: '/workshops/ganapatyam',
   },
   {
     id: 'fundamentals-of-tantra',
     title: 'Fundamentals of Tantra',
+    subtitle: 'Principles, Mantra & Sādhana',
     desc: 'Begin your journey into the authentic world of Tantra by learning its essential principles, Guru Parampara, mantra, yantra, sādhana, and traditional spiritual disciplines through structured and practical guidance.',
+    highlights: ['Tantra principles', 'Guru Parampara', 'Mantra and Yantra', 'Structured guidance'],
+    meta: STANDARD_META,
     img: fundamentalsTantraImg,
     path: '/workshops/fundamentals-of-tantra',
   },
   {
     id: 'complete-chakra-course',
     title: 'Complete Chakra Course',
+    subtitle: 'Seven Chakras & Inner Transformation',
     desc: 'Explore the complete science of the seven chakras, their spiritual significance, meditation techniques, energy balance, purification methods, and practical tools for inner transformation and holistic well-being.',
+    highlights: ['Seven chakras', 'Meditation techniques', 'Energy balance', 'Purification methods'],
+    meta: STANDARD_META,
     img: completeChakraImg,
     path: '/workshops/complete-chakra-course',
   },
   {
     id: 'ayyappa-vidya',
     title: 'Ayyappa Vidyā',
+    subtitle: 'Devotion, Discipline & Self-Mastery',
     desc: 'Understand the sacred traditions of Lord Ayyappa, including devotional practices, mantra, discipline, and the spiritual significance of Maha Sastha, helping seekers cultivate devotion, courage, and self-mastery.',
+    highlights: ['Ayyappa traditions', 'Devotional practices', 'Mantra and discipline', 'Maha Sastha'],
+    meta: STANDARD_META,
     img: ayyappaVidyaImg,
     path: '/workshops/ayyappa-vidya',
   },
   {
     id: 'sadacharam',
     title: 'Sadacharam',
+    subtitle: 'Right Conduct & Spiritual Living',
     desc: 'Discover the principles of Sadacharam (Right Conduct), a traditional guide to disciplined spiritual living that harmonizes daily actions with inner growth, devotion, and self-transformation.',
+    highlights: ['Right conduct', 'Disciplined living', 'Inner growth', 'Self-transformation'],
+    meta: STANDARD_META,
     img: null,
     path: '/workshops/sadacharam',
     comingSoon: true,
@@ -147,7 +189,10 @@ const OTHER_WORKSHOPS = [
   {
     id: 'sixty-four-yoginis',
     title: 'Sixty-four Yoginis Upasana Vidhi',
+    subtitle: 'Sacred Feminine Energies',
     desc: 'Enter the sacred tradition of the Sixty-four Yoginis and explore the profound spiritual practices, symbolism, and worship methods associated with these powerful divine feminine energies.',
+    highlights: ['Sixty-four Yoginis', 'Worship methods', 'Sacred symbolism', 'Divine feminine energies'],
+    meta: STANDARD_META,
     img: null,
     path: '/workshops/sixty-four-yoginis',
     comingSoon: true,
@@ -779,56 +824,10 @@ export function WorkshopsPage() {
             </div>
           </ScrollReveal>
 
-          <div className="wp-other-workshops__grid">
+          <div className="wp-other-workshops__grid wp-other-workshops__grid--uniform">
             {OTHER_WORKSHOPS.map((card, i) => (
-              <ScrollReveal key={card.id} direction="up" delay={i * 0.08} duration={0.75}>
-                <motion.div
-                  className={`aop-ocard${card.comingSoon ? ' aop-ocard--coming-soon' : ''}`}
-                  whileHover={{ y: -8 }}
-                  transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  onClick={() => !card.comingSoon && navigate(card.path)}
-                  style={{ cursor: card.comingSoon ? 'default' : 'pointer' }}
-                >
-                  <div className="aop-ocard__img-wrap">
-                    {card.img ? (
-                      <img src={card.img} alt={card.title} className="aop-ocard__img" loading="lazy" />
-                    ) : (
-                      <div className="wp-ocard__img-placeholder" />
-                    )}
-                    <div className="aop-ocard__img-overlay" />
-                    {card.comingSoon && (
-                      <span className="wp-ocard__coming-soon-badge">Coming Soon</span>
-                    )}
-                  </div>
-                  <div className="aop-ocard__body">
-                    <h3 className="aop-ocard__title font-cinzel">{card.title}</h3>
-                    <p className="aop-ocard__desc aop-ocard__desc--full font-serif">{card.desc}</p>
-                    <div className="aop-ocard__footer" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      <GoldenButton
-                        label={card.comingSoon ? 'Coming Soon' : 'Know More'}
-                        outlined={card.id !== 'kshipra-ganapati'}
-                        onClick={(e) => { e.stopPropagation(); if (!card.comingSoon) navigate(card.path); }}
-                        style={card.id === 'kshipra-ganapati'
-                          ? { background: 'linear-gradient(135deg, #7B1E3A, #4A0F22)', color: '#F3E7D3', border: '1px solid rgba(212,175,55,0.6)', boxShadow: '0 4px 14px rgba(74,15,34,0.35)' }
-                          : (card.comingSoon ? { opacity: 0.55, cursor: 'not-allowed', pointerEvents: 'none' } : {})}
-                      />
-                      {!card.comingSoon && card.id === 'kshipra-ganapati' && (
-                        <GoldenButton
-                          label="Register Now"
-                          onClick={(e) => { e.stopPropagation(); window.open(WA_KSHIPRA, '_blank', 'noopener,noreferrer'); }}
-                          style={{ background: 'linear-gradient(135deg, #7B1E3A, #4A0F22)', color: '#F3E7D3', border: '1px solid rgba(212,175,55,0.6)', boxShadow: '0 4px 14px rgba(74,15,34,0.35)' }}
-                        />
-                      )}
-                      {!card.comingSoon && card.id === 'ganapatyam' && (
-                        <GoldenButton
-                          label="Sadhana Kramam"
-                          onClick={(e) => { e.stopPropagation(); navigate('/workshops/ganapatyam/sadhana-kramam'); }}
-                        />
-                      )}
-                    </div>
-                  </div>
-                  <div className="aop-ocard__topbar" />
-                </motion.div>
+              <ScrollReveal key={card.id} direction="up" delay={i * 0.06} duration={0.75}>
+                <WorkshopCard workshop={card} />
               </ScrollReveal>
             ))}
           </div>

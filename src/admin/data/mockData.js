@@ -214,6 +214,7 @@ export const quickActions = [
 export const adminNavItems = [
   { to: '/admin', label: 'Dashboard', icon: 'dashboard', end: true },
   { to: '/admin/students', label: 'Students', icon: 'users' },
+  { to: '/admin/registrations', label: 'Registrations', icon: 'file' },
   { to: '/admin/courses', label: 'Courses', icon: 'book' },
   { to: '/admin/classes', label: 'Classes & Videos', icon: 'play' },
   { to: '/admin/events', label: 'Events', icon: 'calendar' },

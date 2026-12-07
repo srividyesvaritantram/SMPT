@@ -1,0 +1,211 @@
+/* ═══════════════════════════════════════════════════════════════════
+   WORKSHOP CARD — extends the Courses card design system (cp-card)
+   Uniform 3-column catalogue cards with equal height and aligned actions.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.wpc-card {
+  height: 100%;
+  min-height: 790px;
+}
+
+.wpc-card--coming-soon {
+  opacity: 0.88;
+}
+
+.wpc-card__thumb {
+  height: 260px;
+}
+
+.wpc-card__thumb--empty {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.wpc-card__img-placeholder {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.16) 0%, transparent 55%),
+    linear-gradient(135deg, #1a0810 0%, #2e0d1c 50%, #1a0810 100%);
+}
+
+.wpc-card__badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7b1e3a, #4a0f22);
+  border: 1px solid rgba(212, 175, 55, 0.62);
+  color: #f3d777;
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  box-shadow: 0 3px 14px rgba(74, 15, 34, 0.30);
+}
+
+.wpc-card__badge--soon {
+  left: auto;
+  right: 14px;
+  background: linear-gradient(135deg, rgba(184, 134, 11, 0.95), rgba(212, 175, 55, 0.90));
+  border-color: rgba(255, 248, 238, 0.55);
+  color: #1a0810;
+}
+
+.wpc-card__body {
+  padding: 24px 24px 24px;
+  min-height: 0;
+}
+
+.wpc-card__subtitle {
+  margin: 6px 0 0;
+  color: #8b6914;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  line-height: 1.45;
+}
+
+.wpc-card__desc {
+  -webkit-line-clamp: 3;
+  min-height: calc(3 * 1.88em);
+  margin-bottom: 14px;
+}
+
+.wpc-card__highlights {
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(212, 175, 55, 0.075), rgba(255, 253, 248, 0.50));
+  padding: 12px 14px 13px;
+  margin: 0 0 14px;
+}
+
+.wpc-card__highlights-label {
+  margin: 0 0 7px;
+  color: #7b1e3a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+
+.wpc-card__highlights-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wpc-card__highlights-list li {
+  position: relative;
+  padding-left: 11px;
+  color: #5a4a3a;
+  font-size: 11.5px;
+  line-height: 1.38;
+}
+
+.wpc-card__highlights-list li::before {
+  content: '✦';
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #b8860b;
+  font-size: 8px;
+  line-height: 1.8;
+}
+
+.wpc-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 4px;
+}
+
+.wpc-card__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(255, 253, 248, 0.78);
+  color: #5e2032;
+  font-family: var(--font-body);
+  font-size: 10px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.wpc-card__chip svg {
+  color: #b8860b;
+  flex-shrink: 0;
+}
+
+.wpc-card__chip strong {
+  color: #7b1e3a;
+  font-weight: 700;
+}
+
+.wpc-card__actions {
+  margin-top: auto;
+  padding-top: 16px;
+  align-items: stretch;
+}
+
+.wpc-card__actions > .pb {
+  flex: 1 1 140px;
+  min-width: 0;
+  padding-left: 14px;
+  padding-right: 14px;
+  font-size: 9px;
+  letter-spacing: 1.1px;
+}
+
+.wpc-card__actions > .pb .pb__label {
+  white-space: normal;
+  line-height: 1.25;
+  text-align: center;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .wpc-card {
+    min-height: 770px;
+  }
+  .wpc-card__body {
+    padding: 22px 20px 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .wpc-card {
+    min-height: 0;
+  }
+  .wpc-card__highlights-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .wpc-card__thumb {
+    height: 240px;
+  }
+  .wpc-card__desc {
+    min-height: 0;
+    -webkit-line-clamp: 4;
+  }
+  .wpc-card__highlights-list {
+    grid-template-columns: 1fr;
+  }
+  .wpc-card__actions > .pb {
+    flex: 1 1 100%;
+  }
+}

@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { FiArrowLeft, FiCheck, FiCopy } from 'react-icons/fi';
-import { FaWhatsapp } from 'react-icons/fa';
+import { FiArrowLeft, FiArrowRight, FiCheck, FiCopy } from 'react-icons/fi';
 import Navbar from '../../components/navbar/Navbar.jsx';
 import GoldenButton from '../../components/common/GoldenButton.jsx';
 import ScrollReveal from '../../components/common/ScrollReveal.jsx';
@@ -10,8 +9,6 @@ import { FooterSection } from '../Home/HomeSections.jsx';
 import heroImg from '../../assets/ganapatyam/ganapati-on-mouse.jpeg';
 import kshipraImg from '../../assets/kshipra_ganapati.opt.jpg';
 import {
-  WA_NUMBER,
-  WA_MESSAGE,
   CHAPTERS,
   PROFILE_ROWS,
   VEDIC_SECTIONS,
@@ -27,10 +24,8 @@ import {
   SADHAKA_GUIDANCE,
   DAILY_STEPS,
 } from './kshipraGanapatiData.js';
+import { KSHIPRA_COURSE } from './kshipraGanapatiCourseData.js';
 import '../../pages/Courses/GanapatyamSadhanaKramam.css';
-
-const WA_HREF = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(WA_MESSAGE)}`;
-const REGISTER = () => window.open(WA_HREF, '_blank', 'noopener,noreferrer');
 
 function SectionHead({ no, kicker, title, subtitle, tone = 'dark' }) {
   return (
@@ -51,13 +46,14 @@ function SectionHead({ no, kicker, title, subtitle, tone = 'dark' }) {
 }
 
 function RegisterButton({ size = 'lg', label = 'Register Now' }) {
+  const navigate = useNavigate();
   return (
     <GoldenButton
       label={label}
       size={size}
-      icon={FaWhatsapp}
+      icon={FiArrowRight}
       noOrnaments
-      onClick={REGISTER}
+      onClick={() => navigate(KSHIPRA_COURSE.registrationPath)}
       style={{ letterSpacing: '1.6px' }}
     />
   );
@@ -429,10 +425,14 @@ export default function KshipraGanapatiWorkshop() {
 
       <div className="gk-mobile-cta">
         <span className="gk-mobile-cta__label font-cinzel">Kshipra Ganapati</span>
-        <a className="gk-mobile-cta__btn" href={WA_HREF} target="_blank" rel="noopener noreferrer">
-          <FaWhatsapp size={16} aria-hidden="true" />
+        <button
+          type="button"
+          className="gk-mobile-cta__btn"
+          onClick={() => navigate(KSHIPRA_COURSE.registrationPath)}
+        >
+          <FiArrowRight size={16} aria-hidden="true" />
           Register Now
-        </a>
+        </button>
       </div>
     </div>
   );

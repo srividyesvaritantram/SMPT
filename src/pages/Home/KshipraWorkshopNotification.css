@@ -1,0 +1,235 @@
+/* ═══════════════════════════════════════════════════════════════════
+   HOMEPAGE — KSHIPRA GANAPATI LEVEL 1 NOTIFICATION
+   Compact, dismissible notice anchored inside the hero section.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.kshipra-notice {
+  position: absolute;
+  top: 94px;
+  right: 48px;
+  z-index: 95;
+  width: min(330px, calc(100% - 32px));
+  pointer-events: none;
+}
+
+.kshipra-notice__card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 20px 22px 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 175, 55, 0.48);
+  background:
+    linear-gradient(155deg, rgba(255, 253, 248, 0.97) 0%, rgba(255, 244, 231, 0.94) 100%);
+  box-shadow:
+    0 16px 54px rgba(13, 2, 8, 0.30),
+    0 0 32px rgba(212, 175, 55, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease;
+}
+
+.kshipra-notice__card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 175, 55, 0.78);
+  box-shadow:
+    0 22px 64px rgba(13, 2, 8, 0.34),
+    0 0 40px rgba(212, 175, 55, 0.22);
+}
+
+.kshipra-notice__card:focus-visible {
+  outline: 2px solid rgba(212, 175, 55, 0.75);
+  outline-offset: 3px;
+}
+
+.kshipra-notice__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.9), transparent);
+}
+
+.kshipra-notice__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 134, 11, 0.38);
+  background: rgba(255, 248, 238, 0.72);
+  color: #4a0f22;
+  cursor: pointer;
+  transition: background 0.22s ease, border-color 0.22s ease, transform 0.22s ease;
+}
+
+.kshipra-notice__close:hover {
+  background: rgba(212, 175, 55, 0.24);
+  border-color: rgba(184, 134, 11, 0.75);
+  transform: scale(1.08);
+}
+
+.kshipra-notice__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(184, 134, 11, 0.34);
+  background: rgba(212, 175, 55, 0.10);
+  color: #8b6914;
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.kshipra-notice__badge span {
+  color: #d4af37;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.kshipra-notice__title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding-right: 18px;
+  color: #4a0f22;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+}
+
+.kshipra-notice__title-gold {
+  color: #b8860b;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.kshipra-notice__subtitle {
+  margin: 0;
+  color: #5e2032;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.kshipra-notice__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 2px 0 6px;
+}
+
+.kshipra-notice__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  background: rgba(255, 253, 248, 0.82);
+  color: #5e2032;
+  font-family: var(--font-body);
+  font-size: 9.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.kshipra-notice__meta svg {
+  color: #b8860b;
+  flex-shrink: 0;
+}
+
+.kshipra-notice__card .pb {
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .kshipra-notice {
+    top: 88px;
+    right: 28px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .kshipra-notice {
+    top: 86px;
+    right: 24px;
+    left: auto;
+    width: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .kshipra-notice {
+    top: 84px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .kshipra-notice {
+    top: 78px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: min(340px, calc(100% - 24px));
+  }
+
+  .kshipra-notice__card {
+    padding: 14px 16px 16px;
+    gap: 5px;
+  }
+
+  .kshipra-notice__title {
+    font-size: 17px;
+  }
+
+  .kshipra-notice__title-gold {
+    font-size: 13px;
+  }
+
+  .kshipra-notice__subtitle {
+    font-size: 12.5px;
+  }
+
+  .kshipra-notice__meta {
+    gap: 4px;
+    margin: 1px 0 4px;
+  }
+
+  .kshipra-notice__meta span {
+    padding: 3px 7px;
+    font-size: 8.5px;
+  }
+
+  .kshipra-notice__badge {
+    font-size: 7.5px;
+    letter-spacing: 1.4px;
+  }
+
+  .kshipra-notice__close {
+    top: 8px;
+    right: 8px;
+    width: 24px;
+    height: 24px;
+  }
+}

@@ -16,6 +16,7 @@ const CourseDetailPage = lazy(() => import('./pages/Courses/CourseDetailPage.jsx
 const GanapatyamPage = lazy(() => import('./pages/Courses/GanapatyamPage.jsx'));
 const GanapatyamSadhanaKramam = lazy(() => import('./pages/Courses/GanapatyamSadhanaKramam.jsx'));
 const KshipraGanapatiWorkshop = lazy(() => import('./pages/Workshops/KshipraGanapatiWorkshop.jsx'));
+const KshipraGanapatiRegistration = lazy(() => import('./pages/Workshops/KshipraGanapatiRegistration.jsx'));
 const ShaktamPage = lazy(() => import('./pages/Courses/ShaktamPage.jsx'));
 const SkandamPage = lazy(() => import('./pages/Courses/SkandamPage.jsx'));
 const SouramPage = lazy(() => import('./pages/Courses/SouramPage.jsx'));
@@ -67,6 +68,7 @@ const VideoPlayerPage = lazy(() =>
 const AdminLayout = lazy(() => import('./admin/layouts/AdminLayout.jsx'));
 const AdminDashboard = lazy(() => import('./admin/pages/AdminDashboard.jsx'));
 const AdminStudents = lazy(() => import('./admin/pages/AdminStudents.jsx'));
+const AdminRegistrations = lazy(() => import('./admin/pages/AdminRegistrations.jsx'));
 const AdminCourses = lazy(() => import('./admin/pages/AdminCourses.jsx'));
 const AdminClasses = lazy(() => import('./admin/pages/AdminClasses.jsx'));
 const AdminEvents = lazy(() => import('./admin/pages/AdminEvents.jsx'));
@@ -360,6 +362,7 @@ export default function App() {
           <Route path="/workshops/ashta-lakshmi-vidya" element={<WorkshopsPage />} />
           <Route path="/workshops/dasa-maha-vidyas" element={<WorkshopsPage />} />
           <Route path="/workshops/kshipra-ganapati" element={<KshipraGanapatiWorkshop />} />
+          <Route path="/workshops/kshipra-ganapati/register" element={<KshipraGanapatiRegistration />} />
           <Route path="/workshops/ganapatyam" element={<GanapatyamPage />} />
           <Route path="/workshops/ganapatyam/sadhana-kramam" element={
             <VisibilityGate
@@ -458,6 +461,7 @@ export default function App() {
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
               <Route path="students" element={<AdminStudents />} />
+              <Route path="registrations" element={<AdminRegistrations />} />
               <Route path="courses" element={<AdminCourses />} />
               <Route path="classes" element={<AdminClasses />} />
               <Route path="events" element={<AdminEvents />} />

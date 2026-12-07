@@ -5,29 +5,34 @@ export default function DataTable({ columns, rows, emptyTitle, emptyText, minWid
     return <EmptyState title={emptyTitle} text={emptyText} />;
   }
 
+  // A column that only supplies `renderActions` is not a data column: the
+  // table renders its output in the dedicated Actions cell instead.
+  const actionColumn = columns.find((col) => col.renderActions);
+  const bodyColumns = columns.filter((col) => !col.renderActions);
+
   return (
     <div className="admin-table-wrap" style={minWidth ? { minWidth } : undefined}>
       <table className="admin-table" style={minWidth ? { minWidth } : undefined}>
         <thead>
           <tr>
-            {columns.map((col) => (
+            {bodyColumns.map((col) => (
               <th key={col.key}>{col.label}</th>
             ))}
-            {columns.some((c) => c.renderActions) && <th>Actions</th>}
+            {actionColumn && <th>Actions</th>}
           </tr>
         </thead>
         <tbody>
           {rows.map((row, idx) => (
             <tr key={row.id || idx}>
-              {columns.map((col) => (
+              {bodyColumns.map((col) => (
                 <td key={col.key}>
                   {col.render ? col.render(row) : (row[col.key] ?? '—')}
                 </td>
               ))}
-              {columns.some((c) => c.renderActions) && (
+              {actionColumn && (
                 <td>
                   <div className="admin-table__actions">
-                    {columns.find((c) => c.renderActions)?.renderActions(row)}
+                    {actionColumn.renderActions(row)}
                   </div>
                 </td>
               )}

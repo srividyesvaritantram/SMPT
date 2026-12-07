@@ -13,7 +13,7 @@ export default function AdminSidebar({ open, onClose }) {
   };
 
   const sections = [
-    { label: 'Overview', items: ['dashboard', 'students', 'courses', 'classes', 'events'] },
+    { label: 'Overview', items: ['dashboard', 'students', 'registrations', 'courses', 'classes', 'events'] },
     { label: 'Manage', items: ['payments', 'content', 'notifications'] },
     { label: 'Account', items: ['profile', 'settings'] },
   ];
