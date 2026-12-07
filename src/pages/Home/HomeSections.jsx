@@ -1564,15 +1564,6 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* ── WEBSITE CREDIT ── */}
-        <div className="footer__credit">
-          <span className="footer__credit-line" aria-hidden="true" />
-          <p className="footer__credit-text">
-            Website Designed &amp; Developed by <span className="footer__credit-name">Kiran Kumar</span>
-          </p>
-          <span className="footer__credit-line" aria-hidden="true" />
-        </div>
-
       </div>
     </footer>
   );
