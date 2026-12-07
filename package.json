@@ -12,7 +12,8 @@
     "build": "vite build",
     "postbuild": "node scripts/verify-build.mjs",
     "preview": "vite preview",
-    "start": "vite preview --host 0.0.0.0"
+    "start": "vite preview --host 0.0.0.0",
+    "server": "node server/index.js"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

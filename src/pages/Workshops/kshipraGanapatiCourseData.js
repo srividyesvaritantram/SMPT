@@ -221,26 +221,101 @@ export const LEARNING_APPROACH = [
   'CONTINUE',
 ];
 
+/**
+ * Eight premium course benefits shown as cards on the registration page.
+ *
+ * Deeksha Prasadam, the Kshipra Ganapati photograph and Deeksha Kankanam are
+ * intentionally described without promising a delivery method or date: those
+ * arrangements are confirmed and communicated by the institution.
+ */
+export const COURSE_BENEFITS = [
+  {
+    id: 'study-notes',
+    icon: 'notes',
+    title: 'Online Study Notes (PDF)',
+    description:
+      'Digital learning materials and PDF notes covering the important topics taught during the course.',
+  },
+  {
+    id: 'guru-guidance',
+    icon: 'guru',
+    title: 'Guru Guidance',
+    description:
+      'Traditional guidance and support from the Guru throughout the learning journey.',
+  },
+  {
+    id: 'group-discussions',
+    icon: 'discussion',
+    title: 'Group Discussions',
+    description:
+      'Participate in course-related group discussions, share learning experiences and clarify doubts.',
+  },
+  {
+    id: 'deeksha-prasadam',
+    icon: 'prasadam',
+    title: 'Deeksha Prasadam',
+    description:
+      'Receive traditional Deeksha Prasadam as part of the course offerings. Distribution arrangements will be communicated by the institution after registration.',
+  },
+  {
+    id: 'ganapati-photo',
+    icon: 'photo',
+    title: 'Kshipra Ganapati Photo',
+    description:
+      'A devotional photograph of Kshipra Ganapati for reference during personal worship and practice. The institution will confirm how and when it is provided.',
+  },
+  {
+    id: 'practice-guidelines',
+    icon: 'guidelines',
+    title: 'Practice Guidelines',
+    description:
+      'Structured instructions, daily practice guidance and learning resources for the full practice period.',
+  },
+  {
+    id: 'doubt-clarification',
+    icon: 'doubt',
+    title: 'Personal Doubt Clarification',
+    description:
+      'Guidance and clarification for questions arising during the practice period.',
+  },
+  {
+    id: 'deeksha-kankanam',
+    icon: 'kankanam',
+    title: 'Deeksha Kankanam',
+    description:
+      'Deeksha Kankanam is included as part of the course offerings. The institution will communicate when and how participants receive it.',
+  },
+];
+
 export const COURSE_INCLUDES = [
-  'Structured course classes.',
-  'Learning materials and practice guidelines.',
-  'Japa Vidhi instruction.',
-  'Stotra Parayana learning.',
-  'Practice sessions.',
-  'Doubt clarification.',
-  'Guidance throughout the course.',
-  'Course-related updates through the official WhatsApp group.',
+  'Structured course classes',
+  'Online study notes (PDF)',
+  'Guru guidance',
+  'Group discussions',
+  'Deeksha Prasadam',
+  'Kshipra Ganapati photograph',
+  'Japa Mala',
+  'Practice guidelines',
+  'Personal doubt clarification',
+  'Deeksha Kankanam',
+  'Updates through the official WhatsApp group',
 ];
 
 export const TERMS_AND_CONDITIONS = [
   'The course fee is ₹5,116.',
-  'Participants should provide accurate registration details.',
+  'Participants must provide correct personal information during registration.',
+  'Address proof is required for registration verification.',
+  'Uploaded documents must belong to the registering participant or be legally authorised for submission.',
+  'The institution will use submitted information only for legitimate registration, verification and course administration purposes.',
+  'Participants must not share private course materials or distribute PDF notes without permission.',
+  'Group discussions must remain respectful and related to course learning.',
+  "Participants must follow the Guru's instructions and the prescribed practice guidelines, including the course schedule.",
   'Course access and group admission will be confirmed after payment verification.',
-  'Participants are expected to follow the course schedule and learning guidelines.',
-  'Practice should be followed according to the instructions provided by the teaching team.',
-  'Participants should maintain respectful conduct in the official course group.',
-  'Advanced practices outside Level 1 are not included in this course.',
-  "Any refund, cancellation or rescheduling requests will be handled according to the institution's published policy.",
+  'Japa Mala, Kshipra Ganapati photograph, Deeksha Prasadam and Deeksha Kankanam distribution will follow the arrangements communicated by the institution.',
+  'Advanced practices outside Level 1 are not included in this course unless specifically taught.',
+  'Registration will be confirmed after the institution verifies the registration and payment.',
+  'Submission of the registration form does not automatically confirm admission.',
+  "Any refund or cancellation requests will follow the institution's officially published policy.",
 ];
 
 export const COURSE_FAQS = [

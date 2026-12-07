@@ -1,5 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, ExternalLink, MessageCircle, RefreshCw, Search, XCircle } from 'lucide-react';
+import {
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  MessageCircle,
+  RefreshCw,
+  Search,
+  XCircle,
+} from 'lucide-react';
 import toast from 'react-hot-toast';
 import PageHeader from '../components/PageHeader.jsx';
 import DataTable from '../components/DataTable.jsx';
@@ -7,6 +15,7 @@ import StatCard from '../components/StatCard.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import {
   REGISTRATIONS_UPDATED_EVENT,
+  getAdminAddressProofUrl,
   getRegistrations,
   updateRegistrationStatus,
 } from '../../services/registrationService.js';
@@ -79,6 +88,57 @@ export default function AdminRegistrations() {
     notifyUpdated(`${record.fullName} marked as ${nextStatus}.`);
   };
 
+  const downloadAddressProof = async (record) => {
+    const url = getAdminAddressProofUrl(record.reference);
+    if (!url) {
+      toast.error('Secure document storage is not configured for this environment.');
+      return;
+    }
+
+    let token = window.sessionStorage.getItem('smtp_admin_api_token') || '';
+    if (!token) {
+      token = window.prompt(
+        'Enter the admin API token to download this private address proof. It is kept only for this browser session.'
+      ) || '';
+      if (!token) return;
+      window.sessionStorage.setItem('smtp_admin_api_token', token);
+    }
+
+    try {
+      const response = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+
+      if (response.status === 401 || response.status === 403) {
+        window.sessionStorage.removeItem('smtp_admin_api_token');
+        toast.error('The admin API token was rejected.');
+        return;
+      }
+
+      if (!response.ok) {
+        toast.error('The address proof could not be downloaded.');
+        return;
+      }
+
+      const blob = await response.blob();
+      const extension = String(record.addressProof?.originalName || '')
+        .split('.')
+        .pop()
+        .replace(/[^a-z0-9]/gi, '')
+        .toLowerCase();
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = `address-proof-${record.reference}${extension ? `.${extension}` : ''}`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(objectUrl);
+    } catch {
+      toast.error('The address proof could not be downloaded.');
+    }
+  };
+
   const columns = [
     {
       key: 'reference',
@@ -101,6 +161,26 @@ export default function AdminRegistrations() {
       ),
     },
     { key: 'city', label: 'City', render: (r) => r.city || '—' },
+    {
+      key: 'addressProof',
+      label: 'Address Proof',
+      render: (r) => (
+        r.addressProof?.documentId ? (
+          <div>
+            <span className="admin-table__cell-strong">Submitted</span>
+            <span className="admin-table__cell-sub">{r.addressProof.originalName}</span>
+            <button
+              type="button"
+              className="admin-icon-btn"
+              title="Download private address proof"
+              onClick={() => downloadAddressProof(r)}
+            >
+              <Download />
+            </button>
+          </div>
+        ) : '—'
+      ),
+    },
     {
       key: 'courseName',
       label: 'Course',

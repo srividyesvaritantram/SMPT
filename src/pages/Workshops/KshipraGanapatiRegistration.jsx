@@ -8,11 +8,24 @@ import {
   FiCheck,
   FiChevronDown,
   FiClock,
+  FiFileText,
+  FiHelpCircle,
+  FiImage,
+  FiLink2,
+  FiClipboard,
   FiMail,
   FiMapPin,
   FiPhone,
+  FiRefreshCw,
+  FiShield,
   FiTag,
+  FiTrash2,
+  FiUploadCloud,
   FiUser,
+  FiUserCheck,
+  FiGift,
+  FiBookOpen,
+  FiMessageCircle,
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import Navbar from '../../components/navbar/Navbar.jsx';
@@ -20,7 +33,16 @@ import GoldenButton from '../../components/common/GoldenButton.jsx';
 import ScrollReveal from '../../components/common/ScrollReveal.jsx';
 import { FooterSection } from '../Home/HomeSections.jsx';
 import { SMTP_WHATSAPP_NUMBER } from '../../config/siteConfig.js';
-import { saveRegistration, normalisePhone } from '../../services/registrationService.js';
+import {
+  submitRegistration,
+  uploadAddressProof,
+  validateAddressProofFile,
+  isAddressProofStorageConfigured,
+  formatFileSize,
+  normalisePhone,
+  ADDRESS_PROOF_ACCEPT,
+  ADDRESS_PROOF_MAX_BYTES,
+} from '../../services/registrationService.js';
 import {
   KSHIPRA_COURSE,
   COURSE_HIGHLIGHTS,
@@ -28,6 +50,7 @@ import {
   COURSE_MODULES,
   COURSE_FORMAT_POINTS,
   LEARNING_APPROACH,
+  COURSE_BENEFITS,
   COURSE_INCLUDES,
   TERMS_AND_CONDITIONS,
   COURSE_FAQS,
@@ -42,6 +65,17 @@ const EMPTY_FORM = {
   email: '',
   city: '',
   terms: false,
+};
+
+const BENEFIT_ICONS = {
+  notes: FiBookOpen,
+  guru: FiUserCheck,
+  discussion: FiMessageCircle,
+  prasadam: FiGift,
+  photo: FiImage,
+  guidelines: FiClipboard,
+  doubt: FiHelpCircle,
+  kankanam: FiLink2,
 };
 
 function scrollToId(id) {
@@ -70,6 +104,7 @@ function buildWhatsAppMessage(form) {
     `Course Duration: ${KSHIPRA_COURSE.duration}`,
     `Starting Date: ${KSHIPRA_COURSE.startDate}`,
     `Course Fee: ${KSHIPRA_COURSE.feeDisplay}`,
+    'Address Proof: Submitted securely for verification.',
     '',
     'I am interested in joining this spiritual learning programme.',
     '',
@@ -169,10 +204,15 @@ export default function KshipraGanapatiRegistration() {
   const [termsOpen, setTermsOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
+  const [proofFile, setProofFile] = useState(null);
+  const [uploadError, setUploadError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submission, setSubmission] = useState(null);
   const submittingRef = useRef(false);
   const formRef = useRef(null);
+  const proofInputRef = useRef(null);
+
+  const storageConfigured = isAddressProofStorageConfigured();
 
   useEffect(() => {
     document.title = 'Kshipra Ganapati – Level 1 Registration | Sri Mahavidyesvari Tantra Peetham';
@@ -186,58 +226,194 @@ export default function KshipraGanapatiRegistration() {
     setSubmission(null);
   };
 
-  const handleSubmit = (event) => {
+  const scrollToProofField = () => {
+    const field = formRef.current?.querySelector('[data-proof-field]');
+    if (!field) return;
+    const navbar = document.querySelector('nav.navbar');
+    const offset = (navbar?.getBoundingClientRect().height || 72) + 24;
+    window.scrollTo({
+      top: Math.max(0, field.getBoundingClientRect().top + window.scrollY - offset),
+      behavior: 'smooth',
+    });
+  };
+
+  const applyProofFile = (file) => {
+    setUploadError('');
+    setSubmission(null);
+
+    if (!file) {
+      setProofFile(null);
+      return;
+    }
+
+    const validationError = validateAddressProofFile(file);
+    if (validationError) {
+      setProofFile(null);
+      setErrors((current) => ({ ...current, addressProof: validationError }));
+      if (proofInputRef.current) proofInputRef.current.value = '';
+      return;
+    }
+
+    setProofFile(file);
+    setErrors((current) => ({ ...current, addressProof: undefined }));
+  };
+
+  const handleProofChange = (event) => {
+    applyProofFile(event.target.files?.[0] || null);
+  };
+
+  const handleProofDrop = (event) => {
+    event.preventDefault();
+    applyProofFile(event.dataTransfer?.files?.[0] || null);
+  };
+
+  const removeProof = () => {
+    setProofFile(null);
+    setUploadError('');
+    setErrors((current) => ({ ...current, addressProof: undefined }));
+    if (proofInputRef.current) proofInputRef.current.value = '';
+  };
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
     if (submittingRef.current) return;
 
     const nextErrors = validateForm(form);
+    if (!proofFile) {
+      nextErrors.addressProof =
+        'Please upload an address proof document (PDF, JPG, JPEG or PNG, up to 5 MB).';
+    } else {
+      const proofValidation = validateAddressProofFile(proofFile);
+      if (proofValidation) nextErrors.addressProof = proofValidation;
+    }
+
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       const firstField = Object.keys(nextErrors)[0];
-      const field = formRef.current?.querySelector(`[name="${firstField}"]`);
-      field?.focus({ preventScroll: true });
-      if (field) {
-        const navbar = document.querySelector('nav.navbar');
-        const offset = (navbar?.getBoundingClientRect().height || 72) + 24;
-        window.scrollTo({
-          top: Math.max(0, field.getBoundingClientRect().top + window.scrollY - offset),
-          behavior: 'smooth',
-        });
+      if (firstField === 'addressProof') {
+        scrollToProofField();
+      } else {
+        const field = formRef.current?.querySelector(`[name="${firstField}"]`);
+        field?.focus({ preventScroll: true });
+        if (field) {
+          const navbar = document.querySelector('nav.navbar');
+          const offset = (navbar?.getBoundingClientRect().height || 72) + 24;
+          window.scrollTo({
+            top: Math.max(0, field.getBoundingClientRect().top + window.scrollY - offset),
+            behavior: 'smooth',
+          });
+        }
       }
+      return;
+    }
+
+    if (!storageConfigured) {
+      setUploadError(
+        'Secure address-proof storage is not configured. Registration cannot be completed until the Peetham enables the secure document service.'
+      );
+      scrollToProofField();
       return;
     }
 
     submittingRef.current = true;
     setSubmitting(true);
+    setUploadError('');
+    setSubmission(null);
 
-    const { record, duplicate } = saveRegistration({
-      fullName: form.fullName,
-      phone: form.phone,
-      email: form.email,
-      city: form.city,
-      courseId: KSHIPRA_COURSE.id,
-      courseName: KSHIPRA_COURSE.displayTitle,
-      courseSubtitle: KSHIPRA_COURSE.subtitle,
-      courseDuration: KSHIPRA_COURSE.duration,
-      courseFee: KSHIPRA_COURSE.fee,
-      courseFeeDisplay: KSHIPRA_COURSE.feeDisplay,
-      courseStartDate: KSHIPRA_COURSE.startDate,
-    });
-
-    const message = buildWhatsAppMessage(form);
-    const url = `https://wa.me/${SMTP_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
-    let opened = null;
+    // Open the WhatsApp tab synchronously so the browser treats it as part of
+    // the submit gesture. It is closed again if the secure upload fails.
+    let waWindow = null;
     try {
-      opened = window.open(url, '_blank');
-      if (opened) opened.opener = null;
+      waWindow = window.open('about:blank', '_blank');
+      if (waWindow) {
+        waWindow.opener = null;
+        try {
+          waWindow.document.title = 'Opening WhatsApp…';
+          if (waWindow.document.body) {
+            waWindow.document.body.innerHTML =
+              '<p style="font-family:sans-serif;padding:24px;color:#4a0f22">Preparing your WhatsApp registration message…</p>';
+          }
+        } catch {
+          // The blank tab is still usable; only the placeholder text is skipped.
+        }
+      }
     } catch {
-      opened = null;
+      waWindow = null;
     }
 
-    setSubmission({ record, duplicate, url, opened: Boolean(opened) });
-    setSubmitting(false);
-    submittingRef.current = false;
+    try {
+      const proof = await uploadAddressProof(proofFile);
+      const { record, duplicate } = await submitRegistration(
+        {
+          fullName: form.fullName,
+          phone: form.phone,
+          email: form.email,
+          city: form.city,
+          courseId: KSHIPRA_COURSE.id,
+          courseName: KSHIPRA_COURSE.displayTitle,
+          courseSubtitle: KSHIPRA_COURSE.subtitle,
+          courseDuration: KSHIPRA_COURSE.duration,
+          courseFee: KSHIPRA_COURSE.fee,
+          courseFeeDisplay: KSHIPRA_COURSE.feeDisplay,
+          courseStartDate: KSHIPRA_COURSE.startDate,
+        },
+        proof
+      );
+
+      const message = buildWhatsAppMessage(form);
+      const url = `https://wa.me/${SMTP_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      let opened = false;
+
+      if (waWindow) {
+        try {
+          waWindow.location.replace(url);
+          opened = true;
+        } catch {
+          waWindow = null;
+        }
+      }
+
+      if (!opened) {
+        try {
+          waWindow = window.open(url, '_blank');
+          if (waWindow) {
+            waWindow.opener = null;
+            opened = true;
+          }
+        } catch {
+          opened = false;
+        }
+      }
+
+      setSubmission({
+        record,
+        duplicate,
+        url,
+        opened,
+        proofName: record.addressProof?.originalName || proofFile.name,
+      });
+    } catch (error) {
+      if (waWindow) {
+        try {
+          waWindow.close();
+        } catch {
+          // The tab may already be closed by the browser.
+        }
+      }
+
+      if (error?.code === 'ADDRESS_PROOF') {
+        setErrors((current) => ({ ...current, addressProof: error.message }));
+        scrollToProofField();
+      } else {
+        setUploadError(
+          error?.message ||
+            'Your registration could not be completed. Please try again or contact the Peetham on WhatsApp.'
+        );
+      }
+    } finally {
+      setSubmitting(false);
+      submittingRef.current = false;
+    }
   };
 
   return (
@@ -390,6 +566,50 @@ export default function KshipraGanapatiRegistration() {
                   ))}
                 </div>
               </div>
+            </ScrollReveal>
+          </div>
+        </section>
+
+        {/* ── WHAT'S INCLUDED / COURSE BENEFITS ────────────────── */}
+        <section id="benefits" className="kgr-section kgr-section--benefits">
+          <div className="kgr-shell">
+            <ScrollReveal>
+              <SectionHead
+                eyebrow="Course Benefits"
+                title="What&apos;s Included in This Course?"
+                subtitle="Eight thoughtfully arranged inclusions that support your learning, practice and guidance throughout the programme."
+              />
+            </ScrollReveal>
+
+            <div className="kgr-benefits">
+              {COURSE_BENEFITS.map((benefit, index) => {
+                const Icon = BENEFIT_ICONS[benefit.icon] || FiGift;
+                return (
+                  <ScrollReveal
+                    key={benefit.id}
+                    delay={index * 0.045}
+                    className="kgr-benefit-wrap"
+                  >
+                    <article className="kgr-benefit">
+                      <span className="kgr-benefit__no font-cinzel" aria-hidden="true">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span className="kgr-benefit__icon" aria-hidden="true">
+                        <Icon size={23} />
+                      </span>
+                      <h3 className="kgr-benefit__title font-cinzel">{benefit.title}</h3>
+                      <p className="kgr-benefit__desc font-serif">{benefit.description}</p>
+                    </article>
+                  </ScrollReveal>
+                );
+              })}
+            </div>
+
+            <ScrollReveal>
+              <p className="kgr-benefits__note font-serif">
+                <span aria-hidden="true">✦</span> The course kit also includes a Japa Mala for
+                regular mantra recitation and daily practice.
+              </p>
             </ScrollReveal>
           </div>
         </section>
@@ -700,16 +920,18 @@ export default function KshipraGanapatiRegistration() {
                 <div className="kgr-register__steps">
                   <p className="font-cinzel">How registration works</p>
                   <ol>
-                    <li className="font-serif"><span>1</span> Fill in your details and accept the terms.</li>
-                    <li className="font-serif"><span>2</span> WhatsApp opens with your registration message prepared.</li>
-                    <li className="font-serif"><span>3</span> Press <strong>Send</strong> in WhatsApp to reach the Peetham.</li>
-                    <li className="font-serif"><span>4</span> The team will guide you on payment and course access.</li>
+                    <li className="font-serif"><span>1</span> Fill in your details, upload your address proof and accept the terms.</li>
+                    <li className="font-serif"><span>2</span> Your address proof is stored securely and verified privately.</li>
+                    <li className="font-serif"><span>3</span> WhatsApp opens with your registration message prepared.</li>
+                    <li className="font-serif"><span>4</span> Press <strong>Send</strong> in WhatsApp to reach the Peetham.</li>
+                    <li className="font-serif"><span>5</span> The team will guide you on payment and course access.</li>
                   </ol>
                 </div>
 
                 <p className="kgr-register__privacy font-serif">
                   Your registration details are used only to prepare this enquiry and to keep an
-                  internal record of the request. They are never shown publicly.
+                  internal record of the request. Your address proof is uploaded to private
+                  storage, visible only to authorised administrators, and never shown publicly.
                 </p>
               </ScrollReveal>
 
@@ -730,6 +952,10 @@ export default function KshipraGanapatiRegistration() {
                         </strong>
                         <p className="font-serif">
                           Reference: <b>{submission.record.reference}</b>
+                        </p>
+                        <p className="font-serif">
+                          Address proof: <b>{submission.proofName}</b> — submitted securely for
+                          verification. It is not included in the WhatsApp message.
                         </p>
                         <p className="font-serif">
                           {submission.opened
@@ -834,6 +1060,108 @@ export default function KshipraGanapatiRegistration() {
                     </div>
                   </div>
 
+                  <div
+                    className={`kgr-proof${errors.addressProof ? ' has-error' : ''}`}
+                    data-proof-field
+                  >
+                    <div className="kgr-proof__head">
+                      <span className="kgr-proof__icon" aria-hidden="true">
+                        <FiUploadCloud size={22} />
+                      </span>
+                      <div>
+                        <p className="kgr-proof__label" id="kgr-proof-label">
+                          Address Proof – Upload Document <span aria-hidden="true">*</span>
+                        </p>
+                        <p className="kgr-proof__help">
+                          Please upload a valid address proof document for registration
+                          verification.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="kgr-proof__formats">
+                      <span><FiFileText size={12} aria-hidden="true" /> PDF, JPG, JPEG, PNG</span>
+                      <span><FiShield size={12} aria-hidden="true" /> Max {formatFileSize(ADDRESS_PROOF_MAX_BYTES)}</span>
+                      <span><FiShield size={12} aria-hidden="true" /> Private storage</span>
+                    </div>
+
+                    {proofFile ? (
+                      <div className="kgr-proof__file">
+                        <span className="kgr-proof__file-icon" aria-hidden="true">
+                          <FiFileText size={22} />
+                        </span>
+                        <div className="kgr-proof__file-info">
+                          <strong>{proofFile.name}</strong>
+                          <span>{formatFileSize(proofFile.size)} · Ready for secure upload</span>
+                        </div>
+                        <div className="kgr-proof__file-actions">
+                          <button
+                            type="button"
+                            onClick={() => proofInputRef.current?.click()}
+                          >
+                            <FiRefreshCw size={12} aria-hidden="true" /> Replace
+                          </button>
+                          <button
+                            type="button"
+                            className="is-danger"
+                            onClick={removeProof}
+                          >
+                            <FiTrash2 size={12} aria-hidden="true" /> Remove
+                          </button>
+                        </div>
+                      </div>
+                    ) : (
+                      <label
+                        className="kgr-proof__drop"
+                        htmlFor="kgr-address-proof"
+                        onDragOver={(event) => event.preventDefault()}
+                        onDrop={handleProofDrop}
+                      >
+                        <FiUploadCloud size={27} aria-hidden="true" />
+                        <strong>Choose a file or drag it here</strong>
+                        <span>PDF, JPG, JPEG or PNG · maximum {formatFileSize(ADDRESS_PROOF_MAX_BYTES)}</span>
+                      </label>
+                    )}
+
+                    <input
+                      ref={proofInputRef}
+                      id="kgr-address-proof"
+                      name="addressProof"
+                      type="file"
+                      accept={ADDRESS_PROOF_ACCEPT}
+                      onChange={handleProofChange}
+                      className="kgr-proof__input"
+                      aria-labelledby="kgr-proof-label"
+                      aria-describedby={
+                        errors.addressProof ? 'kgr-address-proof-error' : undefined
+                      }
+                    />
+
+                    {errors.addressProof && (
+                      <p className="kgr-field__error" id="kgr-address-proof-error">
+                        {errors.addressProof}
+                      </p>
+                    )}
+
+                    {uploadError && (
+                      <p className="kgr-field__error" role="alert">{uploadError}</p>
+                    )}
+
+                    {!storageConfigured && (
+                      <p className="kgr-proof__config" role="alert">
+                        <FiShield size={13} aria-hidden="true" />
+                        Secure document storage is not configured for this website. Registration
+                        cannot be submitted until the secure upload service is connected.
+                      </p>
+                    )}
+
+                    <p className="kgr-proof__privacy">
+                      <FiShield size={12} aria-hidden="true" />
+                      Uploaded to private storage and visible only to authorised administrators.
+                      The document is never included in the WhatsApp message.
+                    </p>
+                  </div>
+
                   <label className={`kgr-check${errors.terms ? ' has-error' : ''}`} htmlFor="kgr-terms">
                     <input
                       id="kgr-terms"
@@ -853,13 +1181,14 @@ export default function KshipraGanapatiRegistration() {
 
                   <button type="submit" className="kgr-submit" disabled={submitting}>
                     <FaWhatsapp size={18} aria-hidden="true" />
-                    {submitting ? 'Preparing WhatsApp…' : 'Submit Registration Through WhatsApp'}
+                    {submitting ? 'Uploading securely…' : 'Submit Registration Through WhatsApp'}
                   </button>
 
                   <p className="kgr-form__disclaimer font-serif">
-                    This form does not send a message by itself. WhatsApp will open with your
-                    details pre-filled; you must press <strong>Send</strong> in WhatsApp to deliver
-                    your enquiry. Registration and payment are subject to confirmation by SMTP.
+                    This form does not send a WhatsApp message by itself. Your address proof is
+                    uploaded securely first, then WhatsApp opens with your registration details
+                    pre-filled; you must press <strong>Send</strong> in WhatsApp to deliver your
+                    enquiry. Registration and payment are subject to confirmation by SMTP.
                   </p>
                 </form>
               </ScrollReveal>

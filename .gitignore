@@ -13,6 +13,9 @@ node_modules
 dist-ssr
 *.local
 
+# Private API runtime data (address proofs, registrations)
+server/.data/
+
 # ── Environment / Secrets (NEVER commit these) ────────────────────────────────
 .env
 .env.local

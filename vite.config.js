@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react'
 // Production hosts (GoDaddy/Hostinger Node or container runtimes) usually
 // provide the port through PORT. Fall back to Vite's default preview port.
 const previewPort = Number(process.env.PORT) || 4173
+const apiProxyTarget = process.env.API_PROXY_TARGET || 'http://localhost:8080'
 
 export default defineConfig({
   // Only one React plugin instance. Do not add react-refresh, Babel
@@ -28,7 +29,7 @@ export default defineConfig({
 
     proxy: {
       '/api': {
-        target: 'http://localhost:8080',
+        target: apiProxyTarget,
         changeOrigin: true,
       },
     },
@@ -41,5 +42,11 @@ export default defineConfig({
     strictPort: true,
     // The production domain is not known at build time, so do not reject it.
     allowedHosts: true,
+    proxy: {
+      '/api': {
+        target: apiProxyTarget,
+        changeOrigin: true,
+      },
+    },
   },
 })
